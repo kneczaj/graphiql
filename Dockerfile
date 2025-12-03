@@ -8,6 +8,7 @@ COPY tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts biome.jso
 COPY public/ ./public
 COPY src/ ./src
 RUN yarn lint
+ARG VITE_GRAPHQL_URL
 RUN yarn typecheck
 RUN yarn test:once
 COPY index.html ./

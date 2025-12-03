@@ -2,5 +2,8 @@ services:
   graphiql:
     build:
       context: .
+      args:
+        # the url may be relative or absolute
+        VITE_GRAPHQL_URL: '/graphql'
     ports:
       - "80:80"

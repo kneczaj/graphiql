@@ -1,33 +1,9 @@
-import { useState } from 'react';
-import viteLogo from '/vite.svg';
-import reactLogo from './react.svg';
-import './App.css';
+import { createGraphiQLFetcher } from '@graphiql/toolkit';
+import { GraphiQL } from 'graphiql';
+import 'graphiql/style.css';
 
-function App() {
-  const [count, setCount] = useState(0);
+const fetcher = createGraphiQLFetcher({ url: import.meta.env.VITE_GRAPHQL_URL });
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" rel="noopener" target="_blank">
-          <img alt="Vite logo" className="logo" src={viteLogo} />
-        </a>
-        <a href="https://react.dev" rel="noopener" target="_blank">
-          <img alt="React logo" className="logo react" src={reactLogo} />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)} type={'button'}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">Click on the Vite and React logos to learn more</p>
-    </>
-  );
+export default function App() {
+  return <GraphiQL fetcher={fetcher} />;
 }
-
-export default App;
