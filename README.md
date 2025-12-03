@@ -1,3 +1,6 @@
+# GraphiQL
+This is contenerized GraphiQL frontend
+
 # Template
 This is a base template
 
